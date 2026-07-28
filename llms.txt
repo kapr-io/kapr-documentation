@@ -24,4 +24,5 @@ Kapr applies recommendations to a controlled percentage of Pods through the Kube
 - Supported recommendation sources: Manual and VPA
 - Supported workloads: Deployment, StatefulSet, and Argo Rollout
 - Default persistence mode: `AdmissionOnNextPodTemplateChange`
+- Manual validation retrigger: change the optional opaque `spec.lifecycle.revalidationToken`; the observed value is recorded at `status.validation.observedRevalidationToken`
 - Helm chart: `oci://ghcr.io/kapr-io/charts/kapr`
