@@ -15,7 +15,7 @@
           limits: { cpu: "1", memory: 1Gi }
   vpa:
     name: checkout-vpa
-    selection: Target | LowerBound | UpperBound</code></pre><p>Manual requests must not exceed their corresponding limits. VPA recommendations provide requests; the refresh policy can derive limits.</p>
+    selection: Target | LowerBound | UpperBound</code></pre><p>Manual resources are partial overlays. You can specify only requests, only limits, or individual CPU or memory keys. Explicit keys replace the captured live baseline; omitted keys inherit it and never mean removal. Kapr stores and validates the complete merged candidate in status.</p><p>If live Pods have inconsistent resources, Kapr blocks a partial Manual recommendation with reason <code>PartialManualRecommendationRequiresConsistentBaseline</code>. Make the fleet consistent or provide complete CPU and memory requests and limits. Requests must not exceed their effective limits after merging.</p><p>VPA recommendations provide requests; their refresh policy controls limit handling independently.</p>
 <h2 id="refresh">VPA refresh and limit policy</h2><pre><code>refreshPolicy:
   mode: ManualCapture | ThresholdBased
   minimumCpuDeltaPercent: 10
