@@ -21,9 +21,10 @@
   minimumCpuDeltaPercent: 10
   minimumMemoryDeltaPercent: 10
   minimumTimeSinceLastValidation: 168h
+  cpuLimitPolicy: Omit | Derive
   defaultCpuLimitPercentageBump: 0
   defaultMemoryLimitPercentageBump: 20
-  forceLimitResizing: false</code></pre><p><code>ThresholdBased</code> requires the minimum time to have elapsed and at least one container's CPU or memory delta to meet its threshold. Deltas may increase or decrease.</p><p>A limit bump of 0 makes limit equal request; 20 makes it 120% of request. With <code>forceLimitResizing: false</code>, an existing limit is preserved whenever it already accommodates the new request. These rules only apply to VPA recommendations.</p>
+  forceLimitResizing: false</code></pre><p><code>ThresholdBased</code> requires the minimum time to have elapsed and at least one container's CPU or memory delta to meet its threshold. Deltas may increase or decrease.</p><p><code>cpuLimitPolicy</code> defaults to <code>Omit</code>. When the original workload container has no CPU limit, Kapr keeps the VPA CPU request but omits its CPU limit, even if <code>defaultCpuLimitPercentageBump</code> is configured. Set the policy to <code>Derive</code> to apply that bump to CPU.</p><p>Kapr never removes an original CPU limit because Kubernetes does not support removing it through in-place resize. An existing sufficient CPU limit is retained; one below the new CPU request is raised to the request. Memory-limit derivation remains independent.</p><p>For derived limits, a bump of 0 makes limit equal request; 20 makes it 120% of request. With <code>forceLimitResizing: false</code>, an existing limit is preserved whenever it already accommodates the new request. These rules only apply to VPA recommendations; Manual recommendations use their explicit resources.</p>
 <h2 id="rollout">Rollout</h2><pre><code>rollout:
   initialDelay: 5m
   maxConcurrentResizes: 2

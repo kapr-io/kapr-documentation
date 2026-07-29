@@ -22,6 +22,8 @@ Kapr applies recommendations to a controlled percentage of Pods through the Kube
 - Kubernetes API group: `kapr.io/v1alpha1`
 - Primary resource: `ResourceCanary`
 - Supported recommendation sources: Manual and VPA
+- VPA CPU limits: `refreshPolicy.cpuLimitPolicy` defaults to `Omit`; use `Derive` to apply the configured CPU limit bump. Omission is used only when the original workload container has no CPU limit.
+- In-place QoS safety: Kapr blocks recommendations that would change a Pod between BestEffort, Burstable, and Guaranteed, reporting `InPlaceResizeWouldChangeQoSClass`.
 - Supported workloads: Deployment, StatefulSet, and Argo Rollout
 - Default persistence mode: `AdmissionOnNextPodTemplateChange`
 - Manual validation retrigger: change the optional opaque `spec.lifecycle.revalidationToken`; the observed value is recorded at `status.validation.observedRevalidationToken`
